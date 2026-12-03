@@ -14,63 +14,41 @@ document.addEventListener("DOMContentLoaded", () => {
     mainNav.id = "mainNav";
 
     menuToggle.addEventListener("click", () => {
-
       const isOpen = mainNav.classList.toggle("open");
 
       menuToggle.setAttribute("aria-expanded", String(isOpen));
-
       menuToggle.setAttribute(
         "aria-label",
         isOpen ? "Close navigation" : "Open navigation"
       );
-
     });
 
-    // Close menu after clicking navigation links
     mainNav.querySelectorAll("a").forEach((link) => {
-
       link.addEventListener("click", () => {
-
         mainNav.classList.remove("open");
-
         menuToggle.setAttribute("aria-expanded", "false");
         menuToggle.setAttribute("aria-label", "Open navigation");
-
       });
-
     });
 
-    // Close menu when clicking outside
     document.addEventListener("click", (event) => {
-
       if (
         !mainNav.contains(event.target) &&
         !menuToggle.contains(event.target)
       ) {
-
         mainNav.classList.remove("open");
-
         menuToggle.setAttribute("aria-expanded", "false");
         menuToggle.setAttribute("aria-label", "Open navigation");
-
       }
-
     });
 
-    // Close menu with Escape key
     document.addEventListener("keydown", (event) => {
-
       if (event.key === "Escape") {
-
         mainNav.classList.remove("open");
-
         menuToggle.setAttribute("aria-expanded", "false");
         menuToggle.setAttribute("aria-label", "Open navigation");
-
       }
-
     });
-
   }
 
 
@@ -89,20 +67,16 @@ document.addEventListener("DOMContentLoaded", () => {
       const target = document.querySelector(href);
 
       if (target) {
-
         event.preventDefault();
 
         target.scrollIntoView({
-          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-            ? "auto"
-            : "smooth",
+          behavior: window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+          ).matches ? "auto" : "smooth",
           block: "start"
         });
-
       }
-
     });
-
   });
 
 
@@ -129,7 +103,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       event.preventDefault();
 
-      // Get form values
       const name = contactForm
         .querySelector('[name="name"]')?.value.trim();
 
@@ -144,79 +117,102 @@ document.addEventListener("DOMContentLoaded", () => {
         .querySelector('[name="message"]')?.value.trim();
 
 
-      // Validate required fields
+      // VALIDATION
+
       if (!name || !email || !message) {
-
         alert("Please fill in all required fields.");
-
         return;
-
       }
 
-      // Validate email
       const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
       if (!emailPattern.test(email)) {
-
         alert("Please enter a valid email address.");
-
         return;
-
       }
 
 
       // ==========================================
-      // GMAIL EMAIL DETAILS
+      // 5. EMAIL DETAILS
       // ==========================================
 
       const recipient = "yadavprasad753@gmail.com";
 
       const subject = `New Membership Enquiry - ${name}`;
 
-      const body = `CLIENT DETAILS
+      const body = `Dear Prasad Fitness Team,
 
+You have received a new enquiry from your website.
+
+CUSTOMER DETAILS
+-------------------------
 Name: ${name}
 Email: ${email}
 Fitness Interest: ${interest}
 
-MESSAGE:
-
+MESSAGE
+-------------------------
 ${message}
 
--------------------------
-PRASAD FITNESS WEBSITE`;
+Please contact the customer for further details.
+
+Regards,
+Prasad Fitness Website`;
 
 
-      // Gmail compose URL
-      const gmailURL =
-        "https://mail.google.com/mail/?view=cm&fs=1" +
-        `&to=${encodeURIComponent(recipient)}` +
-        `&su=${encodeURIComponent(subject)}` +
-        `&body=${encodeURIComponent(body)}`;
-
-
-      // Open Gmail
-      const gmailWindow = window.open(
-        gmailURL,
-        "_blank",
-        "noopener,noreferrer"
-      );
-
-
-      // Check popup availability
-      if (!gmailWindow) {
-
-        alert(
-          "Your browser blocked the Gmail window. Please allow pop-ups and try again."
-        );
-
-        return;
-
-      }
+      const encodedSubject = encodeURIComponent(subject);
+      const encodedBody = encodeURIComponent(body);
 
 
       // ==========================================
-      // 5. SUCCESS CONFIRMATION
+      // 6. OPEN EMAIL
+      // ==========================================
+
+      const isMobile =
+        /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+      let emailOpened = false;
+
+      if (isMobile) {
+
+        // MOBILE: Open default email application
+
+        const mailtoURL =
+          `mailto:${recipient}` +
+          `?subject=${encodedSubject}` +
+          `&body=${encodedBody}`;
+
+        window.location.href = mailtoURL;
+
+        emailOpened = true;
+
+      } else {
+
+        // DESKTOP: Open Gmail in new tab
+
+        const gmailURL =
+          "https://mail.google.com/mail/?view=cm&fs=1" +
+          `&to=${encodeURIComponent(recipient)}` +
+          `&su=${encodedSubject}` +
+          `&body=${encodedBody}`;
+
+        const gmailWindow = window.open(gmailURL, "_blank");
+
+        if (!gmailWindow) {
+          alert(
+            "Gmail popup blocked. Please allow pop-ups and try again."
+          );
+          return;
+        }
+
+        emailOpened = true;
+      }
+
+      if (!emailOpened) return;
+
+
+      // ==========================================
+      // 7. THANK YOU CONFIRMATION
       // ==========================================
 
       contactForm.reset();
@@ -234,7 +230,6 @@ PRASAD FITNESS WEBSITE`;
         padding: clamp(15px, 4vw, 25px);
         box-sizing: border-box;
       `;
-
 
       confirmation.innerHTML = `
 
@@ -260,10 +255,7 @@ PRASAD FITNESS WEBSITE`;
             font-size: 38px;
             font-weight: 800;
             margin: 0 auto 25px;
-          ">
-            ✓
-          </div>
-
+          ">✓</div>
 
           <p style="
             color: #ed202b;
@@ -272,10 +264,7 @@ PRASAD FITNESS WEBSITE`;
             font-weight: 800;
             letter-spacing: 3px;
             margin: 0 0 15px;
-          ">
-            PRASAD FITNESS
-          </p>
-
+          ">PRASAD FITNESS</p>
 
           <h2 style="
             color: #f5f5f5;
@@ -289,17 +278,13 @@ PRASAD FITNESS WEBSITE`;
             THANK <span style="color:#ed202b;">YOU!</span>
           </h2>
 
-
           <h3 style="
             color: #f5f5f5;
             font-family: Inter, Arial, sans-serif;
             font-size: clamp(14px, 4vw, 16px);
             font-weight: 700;
             margin: 0 0 15px;
-          ">
-            Your enquiry is ready.
-          </h3>
-
+          ">Your enquiry is ready.</h3>
 
           <p style="
             color: #a4a4a4;
@@ -314,14 +299,12 @@ PRASAD FITNESS WEBSITE`;
             your fitness goals.
           </p>
 
-
           <div style="
             width: 45px;
             height: 2px;
             background: #ed202b;
             margin: 0 auto 25px;
           "></div>
-
 
           <h3 style="
             color: #f5f5f5;
@@ -336,7 +319,6 @@ PRASAD FITNESS WEBSITE`;
             <span style="color:#ed202b;">STAY STRONG.</span>
           </h3>
 
-
           <a href="#home" id="backToHome" style="
             display: inline-block;
             max-width: 100%;
@@ -350,17 +332,14 @@ PRASAD FITNESS WEBSITE`;
             letter-spacing: 1.5px;
             text-transform: uppercase;
             text-decoration: none;
-            transition: background 0.3s ease;
           ">
             BACK TO HOME →
           </a>
 
         </div>
-
       `;
 
 
-      // Insert confirmation
       contactForm.parentNode.insertBefore(
         confirmation,
         contactForm.nextSibling
@@ -368,10 +347,11 @@ PRASAD FITNESS WEBSITE`;
 
 
       // ==========================================
-      // 6. BACK TO HOME BUTTON
+      // 8. BACK TO HOME
       // ==========================================
 
-      const backToHome = confirmation.querySelector("#backToHome");
+      const backToHome =
+        confirmation.querySelector("#backToHome");
 
       backToHome.addEventListener("click", (event) => {
 
@@ -380,34 +360,28 @@ PRASAD FITNESS WEBSITE`;
         const home = document.querySelector("#home");
 
         if (home) {
-
           home.scrollIntoView({
             behavior: "smooth",
             block: "start"
           });
-
         } else {
-
           window.location.href = "index.html";
-
         }
-
       });
 
 
       // ==========================================
-      // 7. SCROLL TO CONFIRMATION
+      // 9. SCROLL TO CONFIRMATION
       // ==========================================
 
       confirmation.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? "auto"
-          : "smooth",
+        behavior: window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches ? "auto" : "smooth",
         block: "center"
       });
 
     });
-
   }
 
 });
