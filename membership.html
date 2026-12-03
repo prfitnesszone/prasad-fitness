@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Join Prasad Fitness — membership enquiry form.">
+  <title>Membership Enquiry | Prasad Fitness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
+  <script src="js/membership.js" defer></script>
+</head>
+<body>
+  <div class="announcement">PRASAD FITNESS <span>•</span> MEMBERSHIP ENQUIRY</div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Prasad Fitness home"><span class="brand-mark">PF</span><span class="brand-name">PRASAD<span>FITNESS</span></span></a>
+    <nav class="main-nav membership-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="index.html#programs">Programs</a><a href="index.html#membership">Membership plans</a>
+    </nav>
+  </header>
+
+  <main class="membership-page">
+    <div class="container membership-wrap">
+      <div class="membership-heading">
+        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT STEP <span class="eyebrow-line"></span></p>
+        <h1>MEMBERSHIP<br><span>REGISTRATION.</span></h1>
+        <div class="selected-plan">SELECTED PLAN: <strong id="selectedPlan">BASIC</strong> <span id="selectedPrice">₹499 / MONTH</span></div>
+      </div>
+
+      <form class="membership-form" id="membershipForm">
+        <div class="form-field"><label for="fullName">FULL NAME *</label><input id="fullName" name="fullName" type="text" placeholder="Enter your full name" autocomplete="name" required></div>
+        <div class="form-field"><label for="mobile">MOBILE NUMBER *</label><input id="mobile" name="mobile" type="tel" placeholder="Enter mobile number" autocomplete="tel" required pattern="[0-9+\-\s()]{7,18}" title="Enter a valid phone number"></div>
+        <div class="form-field full"><label for="address">ADDRESS *</label><textarea id="address" name="address" rows="2" placeholder="Enter your address" autocomplete="street-address" required></textarea></div>
+        <div class="form-field"><label for="age">AGE *</label><input id="age" name="age" type="number" min="13" max="100" placeholder="Age" required></div>
+        <div class="form-field"><label for="fitnessType">FITNESS GOAL *</label><select id="fitnessType" name="fitnessType" required><option value="">Choose your fitness focus</option><option>Strength training</option><option>Cardio & endurance</option><option>Mobility & flexibility</option><option>General fitness</option><option>Sports performance</option><option>Other / not sure yet</option></select></div>
+        <div class="form-field"><label for="height">HEIGHT (CM)</label><input id="height" name="height" type="number" min="80" max="250" step="0.1" placeholder="e.g. 170"></div>
+        <div class="form-field"><label for="weight">WEIGHT (KG)</label><input id="weight" name="weight" type="number" min="20" max="400" step="0.1" placeholder="e.g. 65"></div>
+        <div class="form-field full"><label for="notes">ANYTHING ELSE WE SHOULD KNOW? (OPTIONAL)</label><textarea id="notes" name="notes" rows="3" placeholder="Share your preferred training schedule or questions..."></textarea></div>
+        <input type="hidden" id="planName" name="planName" value="Basic">
+        <input type="hidden" id="planPrice" name="planPrice" value="499">
+        <p class="privacy-note">Demo form only: your details are not saved or sent to a server. Before collecting real member information, use a secure form backend, publish a privacy notice, and collect only information you genuinely need. Height and weight are optional.</p>
+        <div class="form-actions">
+          <button class="button button-red" type="submit">Submit enquiry <span>↗</span></button>
+          <a class="button cancel-button" href="index.html">Cancel</a>
+          
+        </div>
+      </form>
+      
+    </div>
+  </main>
+
+
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="index.html"><span class="brand-mark">PF</span><span class="brand-name">PRASAD<span>FITNESS</span></span></a><p>MOVE WITH PURPOSE. KEEP YOUR PACE.</p><a href="index.html" class="back-top">BACK TO HOME ↑</a></div></footer>
+</body>
+</html>
