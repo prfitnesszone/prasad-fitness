@@ -93,9 +93,9 @@ document.addEventListener("DOMContentLoaded", () => {
         event.preventDefault();
 
         target.scrollIntoView({
-          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-            ? "auto"
-            : "smooth",
+          behavior: window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+          ).matches ? "auto" : "smooth",
           block: "start"
         });
 
@@ -118,7 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   // ==========================================
-  // 4. CONTACT FORM
+  // 4. CONTACT FORM - WHATSAPP REDIRECT
   // ==========================================
 
   const contactForm = document.querySelector("#contactForm");
@@ -128,6 +128,7 @@ document.addEventListener("DOMContentLoaded", () => {
     contactForm.addEventListener("submit", (event) => {
 
       event.preventDefault();
+
 
       // Get form values
       const name = contactForm
@@ -144,7 +145,10 @@ document.addEventListener("DOMContentLoaded", () => {
         .querySelector('[name="message"]')?.value.trim();
 
 
-      // Validate required fields
+      // ==========================================
+      // 5. FORM VALIDATION
+      // ==========================================
+
       if (!name || !email || !message) {
 
         alert("Please fill in all required fields.");
@@ -153,7 +157,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       }
 
-      // Validate email
       const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
       if (!emailPattern.test(email)) {
@@ -166,245 +169,58 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
       // ==========================================
-      // GMAIL EMAIL DETAILS
+      // 6. WHATSAPP CONFIGURATION
       // ==========================================
 
-      const recipient = "yadavprasad753@gmail.com";
+      // Replace with your actual WhatsApp number.
+      // India country code: 91
+      // Example: 919876543210
 
-      const subject = `New Membership Enquiry - ${name}`;
+      const whatsappNumber = "918332023399";
 
-      const body = `CLIENT DETAILS
+
+      // ==========================================
+      // 7. SIMPLE CUSTOMER MESSAGE
+      // ==========================================
+
+      const whatsappMessage = `Hello Prasad Fitness Team,
+
+I am interested in your fitness coaching services.
+
+My Details:
 
 Name: ${name}
 Email: ${email}
-Fitness Interest: ${interest}
+Fitness Goal: ${interest}
 
-MESSAGE:
-
+My Message:
 ${message}
 
--------------------------
-PRASAD FITNESS WEBSITE`;
+Please share the available coaching plans, pricing and further details.
 
-
-      // Gmail compose URL
-      const gmailURL =
-        "https://mail.google.com/mail/?view=cm&fs=1" +
-        `&to=${encodeURIComponent(recipient)}` +
-        `&su=${encodeURIComponent(subject)}` +
-        `&body=${encodeURIComponent(body)}`;
-
-
-      // Open Gmail
-      const gmailWindow = window.open(
-        gmailURL,
-        "_blank",
-        "noopener,noreferrer"
-      );
-
-
-      // Check popup availability
-      if (!gmailWindow) {
-
-        alert(
-          "Your browser blocked the Gmail window. Please allow pop-ups and try again."
-        );
-
-        return;
-
-      }
+Thank you.`;
 
 
       // ==========================================
-      // 5. SUCCESS CONFIRMATION
+      // 8. WHATSAPP REDIRECT
+      // ==========================================
+
+      const whatsappURL =
+        "https://api.whatsapp.com/send?phone=" +
+        whatsappNumber +
+        "&text=" +
+        encodeURIComponent(whatsappMessage);
+
+
+      // Open WhatsApp
+      window.location.href = whatsappURL;
+
+
+      // ==========================================
+      // 9. RESET FORM
       // ==========================================
 
       contactForm.reset();
-
-      contactForm.style.display = "none";
-
-      const confirmation = document.createElement("div");
-
-      confirmation.id = "contactConfirmation";
-
-      confirmation.style.cssText = `
-        width: 100%;
-        max-width: 650px;
-        margin: 35px auto;
-        padding: clamp(15px, 4vw, 25px);
-        box-sizing: border-box;
-      `;
-
-
-      confirmation.innerHTML = `
-
-        <div style="
-          background: #111111;
-          border: 1px solid #292929;
-          padding: clamp(30px, 7vw, 50px) 18px;
-          text-align: center;
-          width: 100%;
-          max-width: 650px;
-          margin: 0 auto;
-          box-sizing: border-box;
-        ">
-
-          <div style="
-            width: 72px;
-            height: 72px;
-            background: #ed202b;
-            color: #ffffff;
-            display: grid;
-            place-items: center;
-            border-radius: 50%;
-            font-size: 38px;
-            font-weight: 800;
-            margin: 0 auto 25px;
-          ">
-            ✓
-          </div>
-
-
-          <p style="
-            color: #ed202b;
-            font-family: Inter, Arial, sans-serif;
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: 3px;
-            margin: 0 0 15px;
-          ">
-            PRASAD FITNESS
-          </p>
-
-
-          <h2 style="
-            color: #f5f5f5;
-            font-family: 'Barlow Condensed', Impact, sans-serif;
-            font-size: clamp(32px, 8vw, 54px);
-            font-weight: 900;
-            line-height: 1.1;
-            text-transform: uppercase;
-            margin: 0 0 15px;
-          ">
-            THANK <span style="color:#ed202b;">YOU!</span>
-          </h2>
-
-
-          <h3 style="
-            color: #f5f5f5;
-            font-family: Inter, Arial, sans-serif;
-            font-size: clamp(14px, 4vw, 16px);
-            font-weight: 700;
-            margin: 0 0 15px;
-          ">
-            Your enquiry is ready.
-          </h3>
-
-
-          <p style="
-            color: #a4a4a4;
-            font-family: Inter, Arial, sans-serif;
-            font-size: 13px;
-            line-height: 1.9;
-            max-width: 420px;
-            margin: 0 auto 28px;
-          ">
-            Thank you for choosing Prasad Fitness.
-            Our team looks forward to helping you achieve
-            your fitness goals.
-          </p>
-
-
-          <div style="
-            width: 45px;
-            height: 2px;
-            background: #ed202b;
-            margin: 0 auto 25px;
-          "></div>
-
-
-          <h3 style="
-            color: #f5f5f5;
-            font-family: 'Barlow Condensed', Impact, sans-serif;
-            font-size: clamp(19px, 5vw, 25px);
-            font-weight: 900;
-            letter-spacing: 2px;
-            line-height: 1.4;
-            margin: 0 0 30px;
-          ">
-            STAY FIT.
-            <span style="color:#ed202b;">STAY STRONG.</span>
-          </h3>
-
-
-          <a href="#home" id="backToHome" style="
-            display: inline-block;
-            max-width: 100%;
-            box-sizing: border-box;
-            padding: 15px 25px;
-            background: #ed202b;
-            color: #ffffff;
-            font-family: Inter, Arial, sans-serif;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            text-decoration: none;
-            transition: background 0.3s ease;
-          ">
-            BACK TO HOME →
-          </a>
-
-        </div>
-
-      `;
-
-
-      // Insert confirmation
-      contactForm.parentNode.insertBefore(
-        confirmation,
-        contactForm.nextSibling
-      );
-
-
-      // ==========================================
-      // 6. BACK TO HOME BUTTON
-      // ==========================================
-
-      const backToHome = confirmation.querySelector("#backToHome");
-
-      backToHome.addEventListener("click", (event) => {
-
-        event.preventDefault();
-
-        const home = document.querySelector("#home");
-
-        if (home) {
-
-          home.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-          });
-
-        } else {
-
-          window.location.href = "index.html";
-
-        }
-
-      });
-
-
-      // ==========================================
-      // 7. SCROLL TO CONFIRMATION
-      // ==========================================
-
-      confirmation.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? "auto"
-          : "smooth",
-        block: "center"
-      });
 
     });
 
